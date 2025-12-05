@@ -1,19 +1,9 @@
-import os
-from dotenv import load_dotenv
+OLLAMA_MODEL = "gemma:2b"
+TEMPERATURE = 0.3
+RETRIEVAL_K = 3
+EMBEDDING_MODEL = "all-MiniLM-L6-v2"
+VECTOR_DB_DIR = "vector_db"
 
-# Load configuration
-load_dotenv('config.env')
-
-# Ollama settings
-OLLAMA_MODEL = os.getenv('OLLAMA_MODEL', 'gemma:2b')
-TEMPERATURE = float(os.getenv('TEMPERATURE', '0.3'))
-RETRIEVAL_K = int(os.getenv('RETRIEVAL_K', '3'))
-
-# Embedding settings
-EMBEDDING_MODEL = os.getenv('EMBEDDING_MODEL', 'all-MiniLM-L6-v2')
-VECTOR_DB_DIR = os.getenv('VECTOR_DB_DIR', 'vector_db')
-
-# Print current configuration
 def print_config():
     print("="*60)
     print("CURRENT CONFIGURATION")
